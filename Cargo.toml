@@ -2,20 +2,30 @@
 name = "rust-explorer"
 version = "0.1.0"
 edition = "2021"
+resolver = "2"
+build = "build.rs"
 
 [dependencies]
-eframe = "0.27"
-egui = "0.27"
-egui_extras = "0.27"
+# Обновляем до 0.36.2 (последняя совместимая с fastframe)
+eframe = "0.36.2"
+egui = "0.36.2"
+egui_extras = "0.36.2"
+egui_bg_layer = { version = "0.37", default-features = false, features = ["glow", "egui-0-36"] }
+
 dirs = "5.0"
 chrono = "0.4"
 arboard = "3.4"
 rfd = "0.14"
 open = "5.0"
-egui-phosphor = "0.5.0"
+egui-phosphor = "0.14"  # <-- ИЗМЕНЕНО С 0.12 НА 0.14
 sysinfo = "0.30"
 image = "0.24"
 walkdir = "2.5"
+egui-desktop = "0.2"
+
+# Обновляем fastframe до версии, которая требует egui 0.36.2
+fastframe-titlebar = { git = "https://github.com/crmne/fastframe", tag = "v0.17.0" }
+drag = "2.1.1"
 
 [dependencies.windows]
 version = "0.58"
@@ -25,5 +35,11 @@ features = [
     "Win32_UI_Shell",
     "Win32_UI_WindowsAndMessaging",
     "Win32_Graphics_Gdi",
-    "Win32_UI_Input_KeyboardAndMouse"
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Controls",
+    "Win32_Graphics_Dwm",
+    "Win32_System",
 ]
+
+[build-dependencies]
+winres = "0.1"
